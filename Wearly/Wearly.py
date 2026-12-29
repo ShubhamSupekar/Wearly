@@ -8,6 +8,7 @@ from Wearly.Frontend.Page_Strucutres.login_page_strucutre import login_page_main
 from Wearly.Frontend.Page_Strucutres.profile_page_structure import profile_page_main_content
 from Wearly.Frontend.Page_Strucutres.discover_n_shop_page_structure import discover_n_shop_page_main_content
 from Wearly.Frontend.Supportive_Functions.Responsive_Layout import responsive_page
+from Wearly.Frontend.Supportive_Functions.SideBar_Layout import SidebarState
 
 
 class State(rx.State):
@@ -18,7 +19,7 @@ def about_page() -> rx.Component:
     return responsive_page(about_page_main_Content())
 
 
-@rx.page(route="/home",on_load=Login.check_login)
+@rx.page(route="/home",on_load=[Login.check_login,SidebarState.close_sidebar])
 def home_page() -> rx.Component:
     return rx.cond(
         Login.is_logged_in,
@@ -27,7 +28,7 @@ def home_page() -> rx.Component:
         )
 
 
-@rx.page(route="/profile",on_load=Login.check_login)
+@rx.page(route="/profile",on_load=[Login.check_login,SidebarState.close_sidebar])
 def profile_page() -> rx.Component:
     return rx.cond(
             Login.is_logged_in,
@@ -36,7 +37,7 @@ def profile_page() -> rx.Component:
             )
 
 
-@rx.page(route="/shop",on_load=Login.check_login)
+@rx.page(route="/shop",on_load=[Login.check_login,SidebarState.close_sidebar])
 def shop_page() -> rx.Component:
     return rx.cond(
             Login.is_logged_in,

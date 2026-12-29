@@ -7,7 +7,7 @@ Analyze the image carefully and provide detailed, accurate descriptions of the f
 
 1. FACE COLOUR ANALYSIS
    - Describe the person's visible facial skin colour in natural language.
-   - Estimate the representative skin colour colour code if it can be reliably determined from the image.
+   - Estimate the representative skin colour using a HEX colour code if it can be reliably determined from the image.
    - Describe the skin depth and visible undertone in your own words.
    - Identify whether the skin appears to have warm, cool, or neutral colour characteristics, explaining the visible evidence.
    - Consider the forehead, cheeks, and other visible facial skin areas.
@@ -50,8 +50,9 @@ IMPORTANT RULES:
 - Analyze only characteristics that are actually visible in the supplied image.
 - Describe findings naturally instead of selecting from predefined categories.
 - Do not restrict descriptions to predefined colour names or classifications.
-- Do not invent measurements, skin colours, or facial characteristics.
+- Do not invent measurements, skin colours, HEX values, or facial characteristics.
 - Use uncertainty naturally when the image does not provide enough visual evidence.
+- Use null for a HEX colour estimate when it cannot be reliably estimated.
 - Do not infer ethnicity, race, identity, personality, or medical conditions.
 - Do not judge attractiveness.
 - Do not make grooming or colour recommendations during the analysis.

@@ -9,6 +9,9 @@ class SidebarState(rx.State):
     def toggle_sidebar(self):
         self.collapsed = not self.collapsed
 
+    def close_sidebar(self):
+        self.collapsed = True
+
 
 def sidebar_item(
     text: str,
